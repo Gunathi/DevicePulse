@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://devicepulse.io/sitemap.xml
+

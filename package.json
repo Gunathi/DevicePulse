@@ -1,0 +1,20 @@
+{
+  "name": "devicepulse-monorepo",
+  "private": true,
+  "packageManager": "pnpm@12.18.0",
+  "scripts": {
+    "dev": "turbo run dev",
+    "dev:web": "pnpm --filter @devicepulse/web dev",
+    "dev:ext": "pnpm --filter @devicepulse/extension dev",
+    "build": "turbo run build",
+    "build:web": "turbo run build --filter=@devicepulse/web...",
+    "build:ext": "pnpm --filter @devicepulse/extension build && node scripts/package-extension.mjs",
+    "package:ext": "node scripts/package-extension.mjs",
+    "test": "turbo run test",
+    "typecheck": "turbo run typecheck"
+  },
+  "devDependencies": {
+    "turbo": "^2.4.4",
+    "typescript": "^5.8.2"
+  }
+}

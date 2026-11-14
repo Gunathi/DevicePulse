@@ -1,0 +1,12 @@
+---
+import ToolPageShell from '../components/ToolPageShell.astro';
+import { SEO_ROUTES } from '../data/seoRoutes';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const route = SEO_ROUTES['/webcam-fps-check'];
+---
+
+<BaseLayout route={route}>
+  <ToolPageShell route={route} />
+</BaseLayout>
+

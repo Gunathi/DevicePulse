@@ -1,0 +1,87 @@
+---
+import { DiagnosticSuite } from '@devicepulse/ui';
+import { TOOL_CANONICAL_LINKS, type SeoRouteConfig } from '../data/seoRoutes';
+
+interface Props {
+  route: SeoRouteConfig;
+  useSpaTabs?: boolean;
+}
+
+const { route, useSpaTabs = false } = Astro.props;
+---
+
+<section class="space-y-6">
+  {/* Above-the-fold compact header directly above interactive tool */}
+  <div class="flex flex-col gap-1.5 sm:flex-row sm:items-end sm:justify-between">
+    <div>
+      <h1 class="text-2xl font-bold tracking-tight text-white sm:text-3xl">
+        {route.h1}
+      </h1>
+      <p class="mt-1 text-sm text-zinc-400">{route.subtitle}</p>
+    </div>
+  </div>
+
+  {/* Hydrated React Diagnostic Workbench */}
+  <DiagnosticSuite
+    client:load
+    initialTool={route.tool}
+    toolLinks={useSpaTabs ? undefined : TOOL_CANONICAL_LINKS}
+  />
+
+  {/* Crawlable Static SEO Troubleshooting Guide & FAQ Accordions */}
+  <article class="mt-10 grid gap-8 rounded-2xl border border-zinc-800/80 bg-zinc-900/40 p-6 sm:p-8 lg:grid-cols-12">
+    <div class="space-y-4 lg:col-span-6">
+      <h2 class="text-lg font-bold tracking-tight text-white sm:text-xl">
+        {route.guideHeading}
+      </h2>
+      {
+        route.guideParagraphs.map((para) => (
+          <p class="text-sm leading-relaxed text-zinc-300">{para}</p>
+        ))
+      }
+
+      <div class="pt-2">
+        <div class="mb-2 text-xs font-semibold tracking-wider text-zinc-400 uppercase">
+          Related Diagnostics
+        </div>
+        <div class="flex flex-wrap gap-2">
+          {
+            route.relatedLinks.map((link) => (
+              <a
+                href={link.href}
+                class="rounded-lg border border-zinc-700/80 bg-zinc-900 px-3 py-1.5 text-xs font-medium text-zinc-200 transition hover:border-emerald-500/40 hover:text-emerald-300"
+              >
+                {link.label} →
+              </a>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+
+    <div class="space-y-3 lg:col-span-6">
+      <h2 class="text-lg font-bold tracking-tight text-white sm:text-xl">
+        Frequently Asked Questions
+      </h2>
+      <div class="space-y-2.5">
+        {
+          route.faqs.map((faq, idx) => (
+            <details
+              open={idx === 0}
+              class="group rounded-xl border border-zinc-800 bg-zinc-950/80 p-4"
+            >
+              <summary class="cursor-pointer list-none font-semibold text-sm text-zinc-100 flex items-center justify-between gap-2">
+                <span>{faq.question}</span>
+                <span class="text-emerald-400 text-xs group-open:rotate-45 transition-transform">+</span>
+              </summary>
+              <p class="mt-2.5 text-xs leading-relaxed text-zinc-400">
+                {faq.answer}
+              </p>
+            </details>
+          ))
+        }
+      </div>
+    </div>
+  </article>
+</section>
+
