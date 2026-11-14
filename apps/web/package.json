@@ -12,8 +12,8 @@
   "dependencies": {
     "@astrojs/check": "^0.9.4",
     "@astrojs/react": "^4.3.0",
-    "@devicepulse/diagnostic-core": "workspace:*",
-    "@devicepulse/ui": "workspace:*",
+    "@devicepulse/diagnostic-core": "1.0.0",
+    "@devicepulse/ui": "1.0.0",
     "@tailwindcss/vite": "^4.1.6",
     "astro": "^5.7.13",
     "react": "^19.1.0",

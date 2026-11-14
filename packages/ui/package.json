@@ -16,7 +16,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@devicepulse/diagnostic-core": "workspace:*",
+    "@devicepulse/diagnostic-core": "1.0.0",
     "lucide-react": "^0.511.0"
   },
   "peerDependencies": {
